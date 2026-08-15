@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect
-from accounts.forms import SendTelegramMessage
+from .forms import SendTelegramMessage
 import requests
 
 def send_telegram_message(request):
