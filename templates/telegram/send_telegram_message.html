@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="flex items-center justify-center bg-slate-900 text-white min-h-screen w-full">
+        <form method="POST" class="flex flex-col gap-2 px-5 py-3 bg-white/10 rounded-xl border border-white/20">
+            {% csrf_token %}
+            {% for error in form.name.errors %}
+                <p class="text-red-500 text-sm">{{ error }}</p>
+            {% endfor %}
+            {{ form.name.label_tag }}
+            {{ form.name }}
+
+            {% for error in form.email.errors %}
+                <p class="text-red-500 text-sm">{{ error }}</p>
+            {% endfor %}
+            {{ form.email.label_tag }}
+            {{ form.email }}
+
+            {% for error in form.phone.errors %}
+                <p class="text-red-500 text-sm">{{ error }}</p>
+            {% endfor %}
+            {{ form.phone.label_tag }}
+            {{ form.phone }}
+
+            {% for error in form.message.errors %}
+                <p class="text-red-500 text-sm">{{ error }}</p>
+            {% endfor %}
+            {{ form.message.label_tag }}
+            {{ form.message }}
+
+            {% for error in form.token.errors %}
+                <p class="text-red-500 text-sm">{{ error }}</p>
+            {% endfor %}
+            {{ form.token.label_tag }}
+            {{ form.token }}
+
+            {% for error in form.chat_id.errors %}
+                <p class="text-red-500 text-sm">{{ error }}</p>
+            {% endfor %}
+            {{ form.chat_id.label_tag }}
+            {{ form.chat_id }}
+
+
+            <button type="submit" class="px-5 py-2 bg-yellow-500 rounded-md shadow-md">Send</button>
+        </form>
+    </div>
+{% endblock %}
