@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}users{% endblock %}
+{% block content %}
+    <div class="p-10">
+        <div class="flex items-center justify-between ">
+            <h1 class="text-3xl">Foydalanuvchilar soni {{ users_count }}</h1>
+            <a href="{% url 'users_create' %}" class="px-5 py-2 rounded-md bg-blue-500 text-white font-semibold">Qoshish +</a>
+        </div>
+        <div class="grid grid-cols-4 gap-5 mt-5">
+            {% for user in users %}
+                <div class="flex items-center justify-between gap-3 hover:border-lime-400 hover:bg-lime-400/10  px-7 py-3 rounded-md bg-black/10 border border-black/20 text-md font-semibold">
+                    <a href="{% url 'users_detail' user.id %}">
+                        {{user.username}}
+                    </a>
+                    <div class="flex items-center gap-3 ">
+                        <a href="{% url 'users_edit' user.id %}" class="hover:text-lime-500">
+                            <svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            fill="currentColor" viewBox="0 0 24 24" >
+                            <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                            <path d="M19.41 3c-.78-.78-2.05-.78-2.83 0l-2.09 2.09L12.7 3.3a.996.996 0 0 0-1.41 0l-6 6 1.41 1.41 5.29-5.29 1.09 1.09-8.79 8.78c-.13.13-.22.29-.26.46l-1 4c-.08.34.01.7.26.95.19.19.45.29.71.29.08 0 .16 0 .24-.03l4-1c.18-.04.34-.13.46-.26L20.99 7.41c.78-.78.78-2.05 0-2.83L19.4 2.99ZM7.48 18.1l-2.11.53.53-2.11 8.6-8.61 1.59 1.59-8.6 8.6ZM17.49 8.09 15.9 6.5l2.09-2.09 1.59 1.58-2.09 2.09Z"></path>
+                            </svg>
+                        </a>
+
+                        <a href="{% url 'users_delete' user.id %}" class="hover:text-red-500">
+                            <svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            fill="currentColor" viewBox="0 0 24 24" >
+                            <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                            <path d="M17 6V4c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v2H2v2h2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8h2V6zM9 4h6v2H9zM6 20V8h12v12z"></path><path d="M9 10h2v8H9zm4 0h2v8h-2z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="mt-5 text-xl">Foydalanuvchilar yo'q</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

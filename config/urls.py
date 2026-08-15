@@ -19,5 +19,6 @@ from django.urls import path,include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("",include('send_telegram.urls')),
+    path("send-telegram/",include('send_telegram.urls')),
+    path("",include('course.urls')),
 ]
